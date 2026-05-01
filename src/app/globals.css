@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* C2 — Google Fonts vía next/font (self-hosted, sin peticiones externas)
+     next/font expondrá --font-inter y --font-cormorant en el elemento <html>.
+     Si las fuentes no están disponibles, los fallbacks del sistema actúan. */
+  --font-sans: var(--font-inter, "Segoe UI", "Helvetica Neue", Arial, sans-serif);
+  --font-serif: var(--font-cormorant, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif);
+
+  --color-brand-blue-100: #e8f2f6;
+  --color-brand-blue-200: #c9dee7;
+  --color-brand-blue-300: #8fb9c9;
+  --color-brand-blue-400: #5c8fa7;
+  --color-brand-blue-500: #316b81;
+  --color-brand-blue-600: #295b70;
+  --color-brand-blue-700: #214b5d;
+  --color-brand-blue-800: #193a49;
+  --color-brand-blue-900: #112936;
+
+  --color-primary-900: var(--color-brand-blue-900);
+  --color-primary-800: var(--color-brand-blue-800);
+  --color-primary-700: var(--color-brand-blue-700);
+  
+  --color-accent-gold: #cba258;
+  --color-accent-hover: #b08a46;
+  
+  --color-base-white: #ffffff;
+  --color-base-light: #f7f5f0;
+  
+  --color-surface-dark: #1e1e1e;
+  --color-surface-black: #0f0f0f;
+  
+  --color-text-dark: #121212;
+  --color-text-muted: #52525b;
+}
+
+:root {
+  --background: var(--color-base-light);
+  --foreground: var(--color-text-dark);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif), serif;
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark-glass {
+  background: rgba(17, 41, 54, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Utilities for revealing animations and interactions */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* C1 — Accesibilidad: respeta preferencia de movimiento reducido del sistema */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,12 @@
+
+> hotel-manantial@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.10.31:3000
+✓ Ready in 639ms
+
+ GET / 500 in 1525ms (next.js: 996ms, application-code: 529ms)
+ GET / 500 in 496ms (next.js: 397ms, application-code: 99ms)
+[?25h
